@@ -248,7 +248,11 @@
   }
   $('form').addEventListener('submit', e => { e.preventDefault(); const v = cmd.value; cmd.value = ''; submit(v); });
   $('tries').append(...TRIES.map(c => el('button', { type: 'button', textContent: c, onclick: () => submit(c) })));
-  cmd.addEventListener('focus', () => { out.hidden = false; });
+  cmd.addEventListener('focus', () => { out.hidden = false; hint(); });
+  cmd.addEventListener('blur', () => hint());
+  // 단축키 안내는 키보드를 쓰는 화면에서만 보인다
+  const keys = matchMedia('(hover:hover) and (pointer:fine)');
+  const hint = () => { cmd.placeholder = keys.matches && document.activeElement !== cmd ? t(['Ctrl+Enter to type a command', 'Ctrl+Enter로 명령 입력']) : t(['try help', 'help를 입력해 보세요']); };
   cmd.addEventListener('click', () => { out.hidden = false; });
   const WORDS = ['help', 'ls', 'whoami', 'clear', 'shake', 'lang en', 'lang ko', 'write ', ...SECTIONS.split('  ').map(s => 'cd ' + s), ...Object.keys(WORK).map(w => 'work ' + w), ...Object.keys(CVES).map(c => 'cve ' + c), 'ctf', 'year 20'];
   cmd.addEventListener('keydown', e => {
@@ -271,6 +275,8 @@
   for (const n of ['wheel', 'touchmove']) addEventListener(n, e => { if (!box.contains(e.target)) out.hidden = true; }, { passive: true });   // 화면을 넘기면 결과를 접는다
   addEventListener('keydown', e => {
     if (e.key === 'Escape') { out.hidden = true; cmd.blur(); }
+    // 어느 구역에서든 Ctrl+Enter를 누르면 명령창으로 간다. 명령창 안에서는 원래대로 실행된다.
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && document.activeElement !== cmd) { e.preventDefault(); cmd.focus(); }
     if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); cmd.focus(); }
   });
   $('start').onclick = () => cmd.focus();
@@ -286,7 +292,7 @@
     root.lang = l;
     if (save) try { localStorage.setItem('lang', l); } catch {}
     for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === l));
-    cmd.placeholder = t(['try help', 'help를 입력해 보세요']);
+    hint();
     say('top', word === NAME ? 'whoami' : 'write ' + word); drawWork(); setCve(cve); say('ctf', 'ctf'); drawLists(); drawYear(); nameMotion();
     Dust.refresh();
   }
