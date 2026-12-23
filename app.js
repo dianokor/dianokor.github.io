@@ -5,7 +5,6 @@
   const t = pair => pair[root.lang === 'ko' ? 1 : 0];   // [영어, 한국어]
   const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const press = (box, value) => { for (const b of box.children) b.setAttribute('aria-pressed', String(b.dataset.v === String(value))); };
-  const WRITEUPS = 'https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals/';
 
   /* 구역마다 맨 위에 그 화면을 만든 명령이 있다. 화면이 바뀌면 명령도 다시 입력된다. */
   const lines = {};
@@ -115,79 +114,10 @@
   }
   Dust.add(cveSlot, () => ({ text: (wide.matches ? 'CVE-' : '') + cve }));
 
-  /* CTF 풀이 기록 */
-  const plot = $('plot'), tip = $('tip'), START = 13.5 * 60, END = 25.5 * 60;
-  const count = {};
-  for (const s of SOLVES) count[s.c] = (count[s.c] || 0) + 1;
-  const cats = Object.keys(count).sort((a, b) => count[b] - count[a]);
-  const clock = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-  let cat = 'all', sel = null;
-  for (const c of cats) {
-    const lane = el('div', { className: 'lane' });
-    for (const s of SOLVES.filter(s => s.c === c)) {
-      s.el = s.u ? el('a', { href: WRITEUPS + s.u }) : el('span', { tabIndex: 0 });
-      s.el.className = 'dot';
-      s.el.style.setProperty('--d', (7 + 13 * Math.sqrt(s.p / 474)).toFixed(1) + 'px');
-      s.el.addEventListener('focus', () => show(s));
-      s.el.addEventListener('blur', () => show(null));
-      // 손가락으로는 처음 누를 때 설명을, 다시 누를 때 풀이를 연다.
-      s.el.addEventListener('pointerdown', e => { s.ready = e.pointerType !== 'touch' || sel === s; });
-      s.el.addEventListener('click', e => { if (e.detail && !s.ready) { e.preventDefault(); show(s); } });
-      lane.append(s.el);
-    }
-    plot.insertBefore(el('div', { className: 'row' }, el('span', { textContent: c }), lane), tip);
-  }
-  const axis = el('div', { className: 'axis' });
-  for (let h = 14; h <= 24; h += 2) { const s = el('span', { textContent: clock(h * 60) }); s.style.left = (h * 60 - START) / (END - START) * 100 + '%'; axis.append(s); }
-  plot.insertBefore(axis, tip);
-  function layPlot() {
-    for (const c of cats) {
-      const list = SOLVES.filter(s => s.c === c), lane = list[0].el.parentNode, w = lane.clientWidth, taken = [];
-      for (const s of list) {
-        const px = (s.m - START) / (END - START) * w;
-        // 비슷한 시각에 푼 문제는 위아래로 벌린다.
-        const free = [0, -13, 13, -22, 22].find(o => !taken.some(q => Math.abs(q.px - px) < 17 && q.o === o)) ?? 0;
-        taken.push({ px, o: free });
-        s.el.style.left = px + 'px'; s.el.style.top = `calc(50% + ${free}px)`;
-        s.x = lane.offsetLeft + px; s.y = lane.parentNode.offsetTop + lane.offsetTop + lane.offsetHeight / 2 + free;
-      }
-    }
-  }
-  const lit = s => cat === 'all' || s.c === cat;
-  function show(s) {
-    if (sel) sel.el.classList.remove('sel');
-    sel = s;
-    tip.classList.toggle('show', !!s);
-    if (!s) return;
-    s.el.classList.add('sel');
-    tip.replaceChildren(el('b', { textContent: s.t }), el('span', { textContent: `${s.c}, ${s.p}${t([' points', '점'])}, ${clock(s.m)}` }));
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    const up = s.y - h - 22 > 0;
-    tip.style.transform = `translate(${Math.max(0, Math.min(plot.clientWidth - w, s.x - w / 2))}px,${up ? s.y - h - 22 : s.y + 24}px)`;
-  }
-  plot.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    const r = plot.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-    let best = null, far = 34;
-    for (const s of SOLVES) { const d = Math.hypot(s.x - mx, s.y - my); if (lit(s) && d < far) { far = d; best = s; } }
-    if (best !== sel) show(best);
-  });
-  plot.addEventListener('pointerleave', () => show(null));
-  function setCat(c) {
-    cat = c; press($('cats'), c); show(null); say('ctf', 'ctf ' + c.toLowerCase());
-    for (const s of SOLVES) { s.el.classList.toggle('off', !lit(s)); if (s.u) s.el.tabIndex = lit(s) ? 0 : -1; }
-    Dust.refresh(plot);
-  }
-  Dust.add(plot, () => ({ points: SOLVES.filter(lit).map(s => ({ x: s.x, y: s.y, r: 8 + 24 * Math.sqrt(s.p / 474) })) }));
-  function drawCats() {
-    $('cats').replaceChildren(...['all', ...cats].map(c => { const b = el('button', { type: 'button', textContent: c === 'all' ? t(['All 38', '전체 38']) : `${c} ${count[c]}`, onclick: () => setCat(c) }); b.dataset.v = c; return b; }));
-    press($('cats'), cat); say('ctf', 'ctf ' + cat.toLowerCase());
-    const head = [['Challenge', '문제'], ['Category', '분야'], ['Points', '점수'], ['Solved (KST)', '푼 시각(KST)']];
-    $('table').replaceChildren(
-      el('thead', {}, el('tr', {}, ...head.map(h => el('th', { textContent: t(h) })))),
-      el('tbody', {}, ...SOLVES.map(s => el('tr', {}, el('td', {}, s.u ? el('a', { href: WRITEUPS + s.u, textContent: s.t }) : s.t), el('td', { textContent: s.c }), el('td', { textContent: s.p }), el('td', { textContent: clock(s.m) })))));
-  }
+  /* CTF */
+  Dust.add(document.querySelector('[data-scene=ctf]'), () => ({ text: 'CTF' }));
   const MORE = [
+    ['2026', ["Sherlock'd CTF 2026 qualifier: write-ups in Korean", "Sherlock'd CTF 2026 예선 풀이 모음"], 'https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals'],
     ['2026', ['CODEGATE 2026 qualifier: Ghost (crypto)', 'CODEGATE 2026 예선, 암호 문제 Ghost 풀이']],
     ['2017', ['WhiteHat Contest 2017: Jail write-up', 'WhiteHat Contest 2017, Jail 풀이 공개'], 'https://github.com/dianokor/write-up/tree/master/2017/whitehat/jail'],
     ['2017', ['Lord of the BOF: seven write-ups', '시스템 해킹 워게임 LOB 풀이 7편 공개'], 'https://github.com/dianokor/write-up/tree/master/lob/write-up']
@@ -249,7 +179,7 @@
 
   /* 명령창 */
   const cmd = $('cmd'), out = $('out'), log = $('log'), box = $('console');
-  const TRIES = ['help', 'work pentest', 'write hello', 'work harness', 'cve 5195', 'ctf crypto', 'year 2016', 'shake'];
+  const TRIES = ['help', 'work pentest', 'write hello', 'work harness', 'cve 5195', 'ctf', 'year 2016', 'shake'];
   const SECTIONS = 'work  research  ctf  career';
   let moved = false, past = [], back = 0;
   const jump = id => {
@@ -261,7 +191,7 @@
     ['write <text>', 'spell anything with the particles', '입자로 원하는 글자를 씁니다'],
     ['work <name>', 'open selected work: ' + Object.keys(WORK).join(', '), '주요 실적을 엽니다: ' + Object.keys(WORK).join(', ')],
     ['cve <number>', 'open a CVE I studied', '분석한 CVE를 엽니다'],
-    ['ctf <category>', 'filter CTF solves', 'CTF 풀이를 분야별로 봅니다'],
+    ['ctf', 'CTF result in short', 'CTF 성적을 봅니다'],
     ['year <2015-2026>', 'go to a year', '해당 연도로 이동합니다'],
     ['cd <section>', 'work, research, ctf, career', 'work, research, ctf, career로 이동합니다'],
     ['shake', 'scatter the particles', '입자를 흩뜨립니다'],
@@ -290,11 +220,7 @@
         if (!id) return Object.keys(CVES).map(c => 'CVE-' + c + '  ' + CVES[c][0]).join('\n');
         setCve(id); return 'CVE-' + id + '  ' + CVES[id][0];
       }
-      case 'ctf': {
-        const c = low && cats.find(c => c.toLowerCase().includes(low));
-        jump('ctf'); setCat(c || 'all');
-        return c ? `${c}: ${count[c]}` : cats.map(c => `${c}: ${count[c]}`).join('\n');
-      }
+      case 'ctf': jump('ctf'); return t(WORK.ctf[2]) + '\n' + t(WORK.ctf[3]);
       case 'year': {
         const y = +arg;
         if (!(y >= 2015 && y <= 2026)) return '2015 - 2026';
@@ -302,7 +228,7 @@
       }
       case 'shake': Dust.shake(); return Dust.still ? t(['Motion is paused.', '애니메이션이 멈춰 있습니다.']) : t(['Done.', '흩뜨렸습니다.']);
       case 'lang': if (/^(en|ko)$/.test(low)) setLang(low, true); return root.lang;
-      case 'clear': word = NAME; say('top', 'whoami'); setCat('all'); Dust.refresh(hero); log.replaceChildren(); return '';
+      case 'clear': word = NAME; say('top', 'whoami'); Dust.refresh(hero); log.replaceChildren(); return '';
       default: return t(['Unknown command. Try help.', '없는 명령입니다. help를 입력해 보세요.']);
     }
   }
@@ -319,7 +245,7 @@
   $('tries').append(...TRIES.map(c => el('button', { type: 'button', textContent: c, onclick: () => submit(c) })));
   cmd.addEventListener('focus', () => { out.hidden = false; });
   cmd.addEventListener('click', () => { out.hidden = false; });
-  const WORDS = ['help', 'ls', 'whoami', 'clear', 'shake', 'lang en', 'lang ko', 'write ', ...SECTIONS.split('  ').map(s => 'cd ' + s), ...Object.keys(WORK).map(w => 'work ' + w), ...Object.keys(CVES).map(c => 'cve ' + c), ...cats.map(c => 'ctf ' + c.toLowerCase()), 'year 20'];
+  const WORDS = ['help', 'ls', 'whoami', 'clear', 'shake', 'lang en', 'lang ko', 'write ', ...SECTIONS.split('  ').map(s => 'cd ' + s), ...Object.keys(WORK).map(w => 'work ' + w), ...Object.keys(CVES).map(c => 'cve ' + c), 'ctf', 'year 20'];
   cmd.addEventListener('keydown', e => {
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       e.preventDefault();
@@ -356,8 +282,8 @@
     if (save) try { localStorage.setItem('lang', l); } catch {}
     for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === l));
     cmd.placeholder = t(['try help', 'help를 입력해 보세요']);
-    say('top', word === NAME ? 'whoami' : 'write ' + word); drawWork(); setCve(cve); drawCats(); drawLists(); drawYear(); show(null); nameMotion();
-    layPlot(); Dust.refresh();
+    say('top', word === NAME ? 'whoami' : 'write ' + word); drawWork(); setCve(cve); say('ctf', 'ctf'); drawLists(); drawYear(); nameMotion();
+    Dust.refresh();
   }
   for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => setLang(b.dataset.lang, true);
 
@@ -368,7 +294,6 @@
   for (const id in lines) typed.observe(lines[id].b);
 
   setLang(root.lang);
-  new ResizeObserver(() => { layPlot(); Dust.refresh(); }).observe(plot);
   const links = [...document.querySelectorAll('nav a')];
   Dust.start(calm.matches, scene => {
     const id = scene.el.closest('section').id;

@@ -96,12 +96,6 @@ const Dust = (() => {
         const j = Math.floor(Math.random() * from.length / 2) * 2;
         rx[i] = from[j] + Math.random() - .5; ry[i] = from[j + 1] + Math.random() - .5;
       }
-    } else if (shape.points) {
-      const bag = [];
-      const each = SHAPE / 15500;
-      shape.points.forEach((p, n) => { for (let c = 0; c < p.r * p.r * each; c++) bag.push(n); });
-      cut = Math.min(bag.length, SHAPE);        // 남는 입자는 띠로 돌아간다
-      for (let i = 0; i < cut; i++) rx[i] = bag[i];
     }
   }
 
@@ -126,7 +120,7 @@ const Dust = (() => {
     const r = active.el.getBoundingClientRect();
     const word = shape && shape.text !== undefined, forming = !still && now < introEnd;
     const damp = Math.pow(.84, dt), reach = small ? 70 : 120;
-    const push = shape && shape.points && !forming ? .35 : 2.6;   // 풀이 점을 읽을 때는 입자가 점에서 떨어지지 않게 한다
+    const push = 2.6;
     for (let i = 0; i < N; i++) {
       let tx, ty;
       if (forming || i >= cut || loose[i] || !shape) {
@@ -134,14 +128,9 @@ const Dust = (() => {
         const c = Math.cos(ang[i]) * rad[i], s = Math.sin(ang[i]) * rad[i];
         tx = r.left + r.width * (.5 + c * .6);
         ty = r.top + r.height * (.5 + s * .3 - c * .1);
-      } else if (word) {
+      } else {
         tx = r.left + rx[i] + Math.sin(now * .0011 + i) * .7;
         ty = r.top + ry[i] + Math.cos(now * .0013 + i * 1.7) * .7;
-      } else {
-        const p = shape.points[rx[i]];
-        ang[i] += spin[i] * 3 * dt;
-        tx = r.left + p.x + Math.cos(ang[i]) * p.r * rad[i];
-        ty = r.top + p.y + Math.sin(ang[i]) * p.r * rad[i];
       }
       if (still || x[i] < -90) { x[i] = tx; y[i] = ty; vx[i] = vy[i] = 0; continue; }
       y[i] -= moved * .94;
