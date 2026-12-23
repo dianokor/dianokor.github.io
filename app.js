@@ -116,6 +116,11 @@
 
   /* CTF */
   Dust.add(document.querySelector('[data-scene=ctf]'), () => ({ text: 'CTF' }));
+  // 괄호 안은 순위/참가팀
+  const RESULTS = [
+    ['2026', ["Sherlock'd CTF 2026 online qualifier (2/412)", "Sherlock'd CTF 2026 온라인 예선 (2/412)"]],
+    ['2026', ['BackdoorCTF 2026 (149/975)', 'BackdoorCTF 2026 (149/975)']]
+  ];
   const MORE = [
     ['2026', ["Sherlock'd CTF 2026 qualifier: write-ups in Korean", "Sherlock'd CTF 2026 예선 풀이 모음"], 'https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals'],
     ['2026', ['CODEGATE 2026 qualifier: Ghost (crypto)', 'CODEGATE 2026 예선, 암호 문제 Ghost 풀이']],
@@ -157,7 +162,7 @@
   ];
   const listed = ([y, n, u]) => el('li', {}, el('time', { textContent: y }), u ? el('a', { href: u, textContent: t(n) }) : t(n));
   function drawLists() {
-    $('more').replaceChildren(...MORE.map(listed));
+    $('results').replaceChildren(...RESULTS.map(listed)); $('more').replaceChildren(...MORE.map(listed));
     $('groups').replaceChildren(...GROUPS.map(([k, list]) => el('div', {}, el('h3', { textContent: t(k) }), el('ul', { className: 'more' }, ...list.map(listed)))));
   }
   const range = $('year'), yearSlot = document.querySelector('[data-scene=year]');
@@ -220,7 +225,7 @@
         if (!id) return Object.keys(CVES).map(c => 'CVE-' + c + '  ' + CVES[c][0]).join('\n');
         setCve(id); return 'CVE-' + id + '  ' + CVES[id][0];
       }
-      case 'ctf': jump('ctf'); return t(WORK.ctf[2]) + '\n' + t(WORK.ctf[3]);
+      case 'ctf': jump('ctf'); return RESULTS.map(r => t(r[1])).join('\n');
       case 'year': {
         const y = +arg;
         if (!(y >= 2015 && y <= 2026)) return '2015 - 2026';
