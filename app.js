@@ -33,7 +33,7 @@
 
   /* 주요 실적: 최근 것부터. 고르면 입자가 그 말을 쓴다. */
   const WORK = {
-    ctf:   ['2nd', '2026', ["2nd, Sherlock'd CTF 2026 online qualifier", "Sherlock'd CTF 2026 온라인 예선 2위"], ['38 challenges and 3,685 points with my own AI harness.', 'AI 하네스로 38문제를 풀어 3,685점을 얻었습니다.']],
+    ctf:   ['2nd', '2026', ["2nd, Sherlock'd CTF 2026 Quals", "Sherlock'd CTF 2026 Quals 2위"], ['38 challenges and 3,685 points with my own AI harness.', 'AI 하네스로 38문제를 풀어 3,685점을 얻었습니다.']],
     harness: ['Harness', '2026', ['Self-built AI harness and orchestration', 'AI 하네스와 오케스트레이션 구축'], ['Sorts challenges, assigns agents, solves in isolated containers and verifies the answers. Built for CTFs.', '문제 분류, 에이전트 배치, 격리 환경 풀이, 답 검증을 처리하는 하네스를 만들어 CTF에 썼습니다.']],
     oscp:  ['OSCP+', '2026', ['OSCP+ and OSCP', 'OSCP+, OSCP 취득'], ['A timed hands-on exam: break into servers and an Active Directory environment.', '제한 시간 안에 서버와 AD 환경에 침투해야 하는 실기 시험입니다.']],
     pentest: ['Pentest', '2026', ['Penetration test highlights', '침투테스트 주요 사례'], ['Bypassed a WAF with HTTP request smuggling and turned an SQL injection into OS commands on the DB server. Found a path from a regular account to admin rights on the domain controllers. Stole and forged login tokens, using test accounts.', 'HTTP Request Smuggling으로 WAF를 우회하고 SQL Injection으로 DB 서버에서 운영체제 명령을 실행했습니다. 일반 계정에서 도메인 컨트롤러 관리자 권한을 얻는 경로를 찾았고, 점검용 계정의 로그인 토큰 탈취와 위조에도 성공했습니다.']],
@@ -118,11 +118,11 @@
   Dust.add(document.querySelector('[data-scene=ctf]'), () => ({ text: 'CTF' }));
   // 괄호 안은 순위/참가팀
   const RESULTS = [
-    ['2026', ["Sherlock'd CTF 2026 online qualifier (2/412)", "Sherlock'd CTF 2026 온라인 예선 (2/412)"]],
+    ['2026', ["Sherlock'd CTF 2026 Quals (2/412)", "Sherlock'd CTF 2026 Quals (2/412)"]],
     ['2026', ['BackdoorCTF 2026 (149/975)', 'BackdoorCTF 2026 (149/975)']]
   ];
   const MORE = [
-    ['2026', ["Sherlock'd CTF 2026 qualifier: write-ups in Korean", "Sherlock'd CTF 2026 예선 풀이 모음"], 'https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals'],
+    ['2026', ["Sherlock'd CTF 2026 Quals: write-ups in Korean", "Sherlock'd CTF 2026 Quals 풀이 모음"], 'https://github.com/dianokor/write-up/tree/master/2026/sherlockd_quals'],
     ['2026', ['CODEGATE 2026 qualifier: Ghost (crypto)', 'CODEGATE 2026 예선, 암호 문제 Ghost 풀이']],
     ['2017', ['WhiteHat Contest 2017: Jail write-up', 'WhiteHat Contest 2017, Jail 풀이 공개'], 'https://github.com/dianokor/write-up/tree/master/2017/whitehat/jail'],
     ['2017', ['Lord of the BOF: seven write-ups', '시스템 해킹 워게임 LOB 풀이 7편 공개'], 'https://github.com/dianokor/write-up/tree/master/lob/write-up']
@@ -148,7 +148,7 @@
     2023: [['KISA bounty for a new vulnerability (KVE-2023-5049, undisclosed)', '신규 취약점 KISA 신고포상 (KVE-2023-5049, 비공개)'], ['Scenario pentest of a large company', '대기업 시나리오 모의해킹'], ['Assessed electronic finance infrastructure', '전자금융기반시설 취약점 분석평가'], ['Web, app, server and source code review for a large company', '대기업 웹, 앱, 인프라, 소스코드 진단'], ['Web pentests for public institutions, two-factor login included', '공공기관 웹 모의해킹과 2차 인증 진단'], ['Year-round testing for a platform company', '플랫폼 기업 연간 모의해킹']],
     2024: [['Web assessments for public institutions', '공공기관 웹 취약점 진단'], ['Checked an identity verification service', '본인인증서비스 보안 점검'], ['Year-round testing for a platform company', '플랫폼 기업 연간 모의해킹']],
     2025: [['Security assessment of public institutions', '공공기관 정보보안 수준 진단'], ['Web assessment for a central government ministry', '중앙부처 웹 취약점 진단'], ["Web assessment for a company's new core system", '기업 차세대 시스템 웹 취약점 진단'], ['Year-round testing for a platform company', '플랫폼 기업 연간 모의해킹']],
-    2026: [['Black-box and grey-box pentests, including Active Directory', '블랙박스와 그레이박스 침투테스트, Active Directory 진단'], ['Internal network pentest and source code review for public institutions', '공공기관 전산망 침투테스트와 소스코드 진단'], ['Tested web and mobile apps of financial companies', '금융사 웹과 모바일 앱 취약점 점검'], ['Tested AI web services and a chatbot', 'AI 웹 서비스와 챗봇 취약점 진단'], ['OSCP+ and OSCP', 'OSCP+, OSCP 취득'], ["2nd in the Sherlock'd CTF online qualifier", "Sherlock'd CTF 온라인 예선 2위"], ['Built an AI harness and agent orchestration', 'AI 하네스와 오케스트레이션 구축'], ['Building ZEROTH RED+', 'ZEROTH RED+ 개발']]
+    2026: [['Black-box and grey-box pentests, including Active Directory', '블랙박스와 그레이박스 침투테스트, Active Directory 진단'], ['Internal network pentest and source code review for public institutions', '공공기관 전산망 침투테스트와 소스코드 진단'], ['Tested web and mobile apps of financial companies', '금융사 웹과 모바일 앱 취약점 점검'], ['Tested AI web services and a chatbot', 'AI 웹 서비스와 챗봇 취약점 진단'], ['OSCP+ and OSCP', 'OSCP+, OSCP 취득'], ["2nd in the Sherlock'd CTF Quals", "Sherlock'd CTF Quals 2위"], ['Built an AI harness and agent orchestration', 'AI 하네스와 오케스트레이션 구축'], ['Building ZEROTH RED+', 'ZEROTH RED+ 개발']]
   };
   // 연도별 수행 건수(시작한 해 기준). 순서는 FIELDS와 같다.
   const FIELDS = [['Public sector, education', '공공, 교육'], ['Finance', '금융'], ['IT, telecom', 'IT, 통신'], ['Other companies', '일반 기업']];
@@ -158,7 +158,7 @@
   const GROUPS = [
     [['Certifications', '자격'], [['2026', ['OSCP+', 'OSCP+']], ['2026', ['OSCP', 'OSCP']], ['2016', ['Engineer Information Security', '정보보안기사']], ['2015', ['Industrial Engineer Information Processing', '정보처리산업기사']], ['2014', ['Network Administrator, Level 2', '네트워크관리사 2급']]]],
     [['Talks and teaching', '발표와 교육'], [['2021', ['Seminar on debugging-based app testing', '디버깅을 활용한 앱 모의해킹 세미나']], ['2018', ['In-house session on WebLogic RCE', 'WebLogic 원격 코드 실행 사내 세미나']], ['2018', ['Secure coding class for public sector security staff', '공공기관 보안 담당자 시큐어코딩 교육']]]],
-    [['Education and awards', '학력과 수상'], [['2026', ["2nd, Sherlock'd CTF online qualifier", "Sherlock'd CTF 온라인 예선 2위"]], ['2023', ['KISA bounty for a new vulnerability (KVE-2023-5049, undisclosed)', 'KISA 신고포상 (KVE-2023-5049, 비공개)']], ['2021', ['App analysis training at WINS', '윈스 에뮬레이터 앱 분석 실습 수료']], ['2016', ['Bachelor in information security', '정보보호학 학사']], ['2016', ['KITRI penetration testing course, 12th class', 'KITRI 모의해킹과정 12기']], ['2016', ['Associate degree in information security', '정보보호학 전문학사']], ['2015', ['Top prize, school project contest', '교내 프로젝트 경진대회 최우수상']], ['2015', ['Outstanding student award', '교내 인재상']]]]
+    [['Education and awards', '학력과 수상'], [['2026', ["2nd, Sherlock'd CTF Quals", "Sherlock'd CTF Quals 2위"]], ['2023', ['KISA bounty for a new vulnerability (KVE-2023-5049, undisclosed)', 'KISA 신고포상 (KVE-2023-5049, 비공개)']], ['2021', ['App analysis training at WINS', '윈스 에뮬레이터 앱 분석 실습 수료']], ['2016', ['Bachelor in information security', '정보보호학 학사']], ['2016', ['KITRI penetration testing course, 12th class', 'KITRI 모의해킹과정 12기']], ['2016', ['Associate degree in information security', '정보보호학 전문학사']], ['2015', ['Top prize, school project contest', '교내 프로젝트 경진대회 최우수상']], ['2015', ['Outstanding student award', '교내 인재상']]]]
   ];
   const listed = ([y, n, u]) => el('li', {}, el('time', { textContent: y }), u ? el('a', { href: u, textContent: t(n) }) : t(n));
   function drawLists() {
