@@ -48,7 +48,7 @@
     [['Projects', '참여'], ['96 in public sector, finance, telecom and platforms', '공공, 금융, 통신, 플랫폼 등 96건']],
     [['Certs', '자격'], ['OSCP+, OSCP, Engineer Information Security', 'OSCP+, OSCP, 정보보안기사']],
     [['Harness', '하네스'], ['Self-built AI harness and agent orchestration', '직접 구축한 AI 하네스, 오케스트레이션']],
-    [['Now', '현재'], ['Freelance (own business), builds ZEROTH RED+', '프리랜서(개인사업), ZEROTH RED+ 개발']],
+    [['Now', '현재'], ['Runs DEFENDIO, builds ZEROTH RED+', 'DEFENDIO 운영, ZEROTH RED+ 개발']],
     [['Email', '이메일'], ['diano.kor@gmail.com', 'diano.kor@gmail.com'], 'mailto:diano.kor@gmail.com']
   ];
   const MID = [
@@ -274,7 +274,7 @@
       case 'help': return HELP.map(h => (wide.matches ? h[0].padEnd(20) : h[0] + '\n  ') + t([h[1], h[2]])).join('\n');
       case 'ls': return SECTIONS;
       case 'cd': { const id = low.replace(/^[~./]+|\/$/g, '') || 'top'; if (!lines[id]) return SECTIONS; jump(id); return id; }
-      case 'whoami': if (word !== NAME) { word = NAME; Dust.refresh(hero); } say('top', 'whoami'); return t(['DongHun Seo, penetration tester, freelance (own business)', '서동훈, 모의해킹, 프리랜서(개인사업)']);
+      case 'whoami': if (word !== NAME) { word = NAME; Dust.refresh(hero); } say('top', 'whoami'); return t(['DongHun Seo, penetration tester, runs DEFENDIO', '서동훈, 모의해킹, DEFENDIO 운영']);
       case 'write': {
         if (!arg) return t(['Example: write hello', '예: write 안녕하세요']);
         word = [...arg].slice(0, 14).join(''); Dust.refresh(hero); say('top', 'write ' + word); jump('top');
